@@ -9,11 +9,12 @@ Logo Jabatan Anestesiologi dan Rawatan Rapi, dibina daripada bunga poppy.
 | `kemas-asal` | Logo asal jabatan, disurih semula dan dikemaskan |
 | `kemas-asal-tanpa-lambang` | Sama, tanpa lambang UPM |
 | `kemas-ejarr`, `kemas-ejarr-latar-gelap` | Logo asal dikemaskan, ditambah "e-JARR HSAAS" |
+| `kemas-ejarr-e`, `kemas-ejarr-e-latar-gelap` | Sama seperti `kemas-ejarr`, dengan huruf "e" menggantikan lambang UPM |
 | `ejarr-logo*`, `ejarr-ikon` | Konsep awal: huruf J sebagai batang poppy |
 | `ejarr-jabatan-*` | Konsep logo rasmi dengan nama penuh |
 | `ejarr-realistik-*` | Konsep poppy realistik (bunga dijana AI) |
 
-Lambang UPM dalam fail `kemas-*` diambil daripada imej asal beresolusi rendah. Gantikan dengan fail rasmi sebelum cetakan besar.
+Lambang UPM dalam `kemas-asal`, `kemas-ejarr` dan `kemas-ejarr-latar-gelap` diambil daripada imej asal beresolusi rendah. Gantikan dengan fail rasmi sebelum cetakan besar.
 
 ## `sumber/`
 

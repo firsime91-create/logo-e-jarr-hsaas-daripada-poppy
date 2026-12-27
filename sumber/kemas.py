@@ -1,5 +1,5 @@
 """Logo asal jabatan disurih semula sebagai vektor; koordinat ikut logo-asal.png (779x523)."""
-import base64,io
+import base64,io,math
 from PIL import Image,ImageFilter
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -24,6 +24,22 @@ def lambang():
     return ('<defs><clipPath id="k"><circle cx="162" cy="402" r="57"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A8893A"/><stop offset=".3" stop-color="#E9CE78"/><stop offset=".65" stop-color="#C9A544"/><stop offset="1" stop-color="#8F7430"/></linearGradient></defs>'
      '<circle cx="162" cy="402" r="60.5" fill="#fff" stroke="url(#g)" stroke-width="3"/>'
      f'<image href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}" x="104" y="344" width="116" height="116" clip-path="url(#k)"/>')
+def lencana_e(cx=162,cy=402,R=30.5):
+    """Huruf e kaligrafi: lengkung tebal-nipis, palang condong, dalam bulatan emas."""
+    a0,a1=10,322;L=[];M=[]
+    for i in range(241):
+        f=i/240;a=math.radians(a1*f)
+        w=(7+8.5*math.sin(math.pi*min(1,f*1.02))**1.5)*(1 if f<.8 else 1-.62*((f-.8)/.2)**1.6)
+        ux,uy=math.cos(a),-math.sin(a)
+        L.append((cx+ux*(R+w/2),cy+uy*(R+w/2)));M.append((cx+ux*(R-w/2),cy+uy*(R-w/2)))
+    c=lambda P:'L'.join(f'{x:.2f},{y:.2f}' for x,y in P)
+    e=f'M{c(L)}A1.4,1.4 0 0 0 {M[-1][0]:.2f},{M[-1][1]:.2f}L{c(M[::-1])}Z'
+    th=math.radians(a0);d=(math.cos(th),-math.sin(th));n=(-d[1],d[0]);h=3.3
+    q=lambda s,k:(cx+d[0]*s+n[0]*k,cy+d[1]*s+n[1]*k)
+    bar=f'M{c([q(-R+1,-h+5.3),q(R+2.9,-h+5.3),q(R+2.9,h+5.3),q(-R+1,h+5.3)])}Z'
+    return ('<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2B6E87"/><stop offset="1" stop-color="#143D4E"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A8893A"/><stop offset=".3" stop-color="#E9CE78"/><stop offset=".65" stop-color="#C9A544"/><stop offset="1" stop-color="#8F7430"/></linearGradient></defs>'
+     f'<circle cx="{cx}" cy="{cy}" r="60.5" fill="#fff" stroke="url(#g)" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="55" fill="url(#t)"/>'
+     f'<g fill="#fff"><path d="{e}"/><path d="{bar}"/></g>')
 def buat(nama,upm=True,ejarr=False,bg=None):
     t1,t2,st=('#FFFFFF','#C3CDD2','#AEB6BA') if bg else ('#1F5166','#6E7478','#8F9496')
     o='<defs><linearGradient id="p" gradientUnits="userSpaceOnUse" x1="60" y1="100" x2="330" y2="257"><stop stop-color="#D9544B"/><stop offset="1" stop-color="#B8342F"/></linearGradient></defs>'
@@ -32,8 +48,9 @@ def buat(nama,upm=True,ejarr=False,bg=None):
     o+=f'<path fill="{t1}" d="{teks(B,"JABATAN ANESTESIOLOGI DAN RAWATAN RAPI",215,289,20,556)}"/>'
     o+=f'<path fill="{t2}" d="{teks(S,"HOSPITAL PENGAJAR UPM",239,328,18.5,520)}"/>'
     if ejarr:o+=f'<path fill="{t1}" d="{teks(B,"e-JARR",384,238,54,236)}"/><path fill="{"#F0766C" if bg else "#C0392F"}" d="{teks(S,"HSAAS",640,238,32,131)}"/>'
-    if upm:o+=lambang()
+    if upm:o+=lencana_e() if upm=='e' else lambang()
     r=f'<rect x="30" y="75" width="768" height="415" fill="{bg}"/>' if bg else ''
     open(f'../logo/{nama}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 75 768 415" role="img" aria-label="Jabatan Anestesiologi dan Rawatan Rapi, Hospital Pengajar UPM">{r}{o}</svg>')
 buat('kemas-asal');buat('kemas-asal-tanpa-lambang',upm=False)
 buat('kemas-ejarr',ejarr=True);buat('kemas-ejarr-latar-gelap',ejarr=True,bg='#12303D')
+buat('kemas-ejarr-e',upm='e',ejarr=True);buat('kemas-ejarr-e-latar-gelap',upm='e',ejarr=True,bg='#12303D')
