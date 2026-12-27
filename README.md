@@ -8,6 +8,7 @@ Logo Jabatan Anestesiologi dan Rawatan Rapi, dibina daripada bunga poppy.
 |---|---|
 | `cadangan-1` hingga `cadangan-4` | Lencana "e" + JARR HSAAS, empat susunan (`cadangan-semua.png` untuk banding) |
 | `cadangan-4-e1` hingga `cadangan-4-e6` | Cadangan 4 dengan enam variasi "e" (`cadangan-4-e-semua.png` untuk banding) |
+| `cadangan-4-m1` hingga `cadangan-4-m4` | Cadangan 4 dengan "e-JARR" sebagai tulisan biasa (`cadangan-4-m-semua.png` untuk banding) |
 | `kemas-asal` | Logo asal jabatan, disurih semula dan dikemaskan |
 | `kemas-asal-tanpa-lambang` | Sama, tanpa lambang UPM |
 | `kemas-ejarr`, `kemas-ejarr-latar-gelap` | Logo asal dikemaskan, ditambah "e-JARR HSAAS" |
@@ -21,4 +22,4 @@ Lambang UPM dalam `kemas-asal`, `kemas-ejarr` dan `kemas-ejarr-latar-gelap` diam
 ## `sumber/`
 
 Skrip penjana. Dari folder itu: `pip install -r requirements.txt && npm install && npm run build`
-(Playwright memerlukan Chromium).
+(Playwright memerlukan Chromium; `monotaip.py` memerlukan pakej sistem `fonts-urw-base35`).
