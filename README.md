@@ -6,6 +6,7 @@ Logo Jabatan Anestesiologi dan Rawatan Rapi, dibina daripada bunga poppy.
 
 | Fail | Kandungan |
 |---|---|
+| `cadangan-1` hingga `cadangan-4` | Lencana "e" + JARR HSAAS, empat susunan (`cadangan-semua.png` untuk banding) |
 | `kemas-asal` | Logo asal jabatan, disurih semula dan dikemaskan |
 | `kemas-asal-tanpa-lambang` | Sama, tanpa lambang UPM |
 | `kemas-ejarr`, `kemas-ejarr-latar-gelap` | Logo asal dikemaskan, ditambah "e-JARR HSAAS" |

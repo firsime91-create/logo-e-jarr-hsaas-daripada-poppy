@@ -1,1 +1,1 @@
-{"name":"logo-ejarr","private":true,"scripts":{"build":"python3 gen.py && python3 real.py && python3 dept.py && python3 kemas.py && node render.js"},"dependencies":{"@fontsource/barlow-semi-condensed":"*","@fontsource/outfit":"^6.0.0","playwright":"*"}}
+{"name":"logo-ejarr","private":true,"scripts":{"build":"python3 gen.py && python3 real.py && python3 dept.py && python3 kemas.py && python3 cadangan.py && node render.js"},"dependencies":{"@fontsource/barlow-semi-condensed":"*","@fontsource/outfit":"^6.0.0","playwright":"*"}}
