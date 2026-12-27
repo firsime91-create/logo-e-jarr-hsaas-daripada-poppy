@@ -23,3 +23,10 @@ Lambang UPM dalam `kemas-asal`, `kemas-ejarr` dan `kemas-ejarr-latar-gelap` diam
 
 Skrip penjana. Dari folder itu: `pip install -r requirements.txt && npm install && npm run build`
 (Playwright memerlukan Chromium; `monotaip.py` memerlukan pakej sistem `fonts-urw-base35`).
+
+## `intro/`
+
+Intro video 8 saat (`e-JARR-Intro-4K.mp4`, `e-JARR-Intro-1080p.mp4`) dengan logo pilihan `cadangan-4-m2`.
+Bina semula: `python3 lapisan.py && node lapisan.js && python3 bunyi.py`, kemudian
+`for i in 0 1 2 3; do python3 render.py --bahagian $i 4 & done; wait; bash gabung.sh`
+(perlukan opencv-python-headless, scipy, ffmpeg dan playwright).
