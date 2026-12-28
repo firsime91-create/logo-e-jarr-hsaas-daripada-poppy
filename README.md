@@ -33,5 +33,5 @@ Bina semula: `python3 lapisan.py && node lapisan.js && python3 bunyi.py`, kemudi
 
 ## `maksud-poppy/`
 
-Video 1 min 43 s tentang maksud di sebalik pokok poppy (`Maksud-Poppy-e-JARR.mp4`) dan sari kata (`.srt`).
+Video 1 min 47 s tentang maksud di sebalik pokok poppy (`Maksud-Poppy-e-JARR.mp4`) dan sari kata (`.srt`).
 Skrip animasi disertakan sebagai rujukan; fail narasi, muzik, fon dan ikon tidak disimpan di sini.

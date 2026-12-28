@@ -60,6 +60,11 @@ lar='''<g><rect x="-122" y="-235" width="72" height="300" rx="16" fill="url(#lg)
 alat=''.join(f'<g class="alat" data-x="{x}" data-a="{KS+a}">{g}</g>' for x,a,g in[(820,4.72,ven),(1230,6.16,ett),(1620,8.0,lar)])
 X+=[t('Tradisi lama, dalam nafas digital',960,985,84.9,87.9,62,M,600,'middle')]
 X+=[t('Tidur yang tenang',400,880,89.15,94,70,anc='middle'),t('Sakit yang reda',960,880,90.5,94,70,K,anc='middle'),t('Jaga yang selamat',1520,880,91.9,94,70,M,anc='middle')]
+from fontTools.ttLib import TTFont
+_f=TTFont('b600.woff2');_c=_f.getBestCmap();_w=lambda s,z:sum(_f['hmtx'][_c[ord(c)]][0] for c in s)*z/_f['head'].unitsPerEm
+TG=[('Safe Anesthesia,',96.6,'#f4fbfa'),('Critical Care,',98.12,K),('Connected',99.48,M)]
+x=960-sum(_w(n,72) for n,_,_ in TG)/2-20
+for n,a,c in TG:X.append(t(n,round(x),985,a,300,72,c,600));x+=_w(n,72)+20
 TL=['Zaman purba','Mitos Yunani','Abad ke-19','Hari ini']
 tl='<g id="tl"><line x1="360" x2="1560" y1="950" y2="950" stroke="#1d6a68" stroke-width="5"/><line id="tlp" x1="360" x2="360" y1="950" y2="950" stroke="#24f0c8" stroke-width="7"/>'+''.join(f'<circle class="td" cx="{360+400*i}" cy="950" r="14"/><text class="tt" x="{360+400*i}" y="1010">{n}</text>' for i,n in enumerate(TL))+'</g>'
 call='<g id="call" stroke="#86f5d3" stroke-width="4" fill="none"><path data-a="47.95" pathLength="1" d="M700 262H590"/><path data-a="49.1" pathLength="1" d="M1180 200L1220 178H1325"/><path data-a="50.45" pathLength="1" d="M1235 420H1325"/></g>'
