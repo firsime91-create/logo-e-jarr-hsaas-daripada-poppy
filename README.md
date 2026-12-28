@@ -30,3 +30,8 @@ Intro video 8 saat (`e-JARR-Intro-4K.mp4`, `e-JARR-Intro-1080p.mp4`) dengan logo
 Bina semula: `python3 lapisan.py && node lapisan.js && python3 bunyi.py`, kemudian
 `for i in 0 1 2 3; do python3 render.py --bahagian $i 4 & done; wait; bash gabung.sh`
 (perlukan opencv-python-headless, scipy, ffmpeg dan playwright).
+
+## `maksud-poppy/`
+
+Video 1 min 24 s tentang maksud di sebalik pokok poppy (`Maksud-Poppy-e-JARR.mp4`) dan sari kata (`.srt`).
+Skrip animasi disertakan sebagai rujukan; fail narasi, muzik, fon dan ikon tidak disimpan di sini.
