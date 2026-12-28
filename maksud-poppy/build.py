@@ -33,13 +33,20 @@ X+=[t('Hari ini, morfin masih membantu pesakit',960,190,30.6,37.6,72,anc='middle
 X+=[t('Popi, dan anestesiologi',960,860,38.75,42,104,anc='middle'),t('Sejarah yang tidak terpisah',960,940,40.3,42,48,M,500,'middle')]
 X+=[t('Dalam logo kita',1000,490,42.3,46.2,72,M,600),t('setiap bahagian',1000,590,43.7,46.2,92),t('ada ceritanya',1000,690,44.6,46.2,92)]
 X+=[t('Anestesia',560,275,47.95,52.2,84,anc='end'),t('Tidur yang dijaga',560,330,48.2,52.2,40,M,500,'end'),t('Rawatan rapi',1350,200,49.1,52.2,84),t('Saat paling genting',1350,255,49.3,52.2,40,M,500),t('Rawatan kesakitan',1350,440,50.45,52.2,62),t('Melegakan derita',1350,495,50.6,52.2,40,M,500)]
-X+=[t('BIJI HITAM',1180,430,52.5,56.7,36,M,600,ls=6),t('Benih ilmu',1180,550,54.0,56.7,124),t('yang terus disemai',1180,640,54.8,56.7,62,M,500)]
-X+=[t('BATANG',1000,300,57,63.5,36,M,600,ls=6),t('Melentur,',1000,400,57.2,63.5,96),t('tetapi tidak patah',1000,490,58.1,63.5,72,w=600),t('Seperti nadi pesakit',1000,740,59.8,63.5,66,K,600),t('yang kita jaga setiap saat',1000,815,61.2,63.5,52,M,500)]
-X+=[t('Tradisi lama, dalam nafas digital',960,985,66.6,69.6,62,M,600,'middle')]
-X+=[t('Tidur yang tenang',400,880,70.85,75.7,70,anc='middle'),t('Sakit yang reda',960,880,72.2,75.7,70,K,anc='middle'),t('Jaga yang selamat',1520,880,73.6,75.7,70,M,anc='middle')]
+X+=[t('Enam biji, enam jawatan',960,125,52.5,68.3,76,anc='middle')]
+JW=[('Pegawai<br>perubatan',4.83,0),('Penolong pegawai<br>perubatan (MA)',6.16,0),('Jururawat',8.16,0),('PPK',9.28,1),('JTP',10.4,1),('Staf<br>pentadbiran',11.6,1)]
+for q,(n,a,r) in enumerate(JW):
+    y=[385,600,815][q%3];p=n.split('<br>')
+    for z,l in enumerate(p):X.append(t(l,[560,1360][r],y+18+(z-(len(p)-1)/2)*58,52.35+a,68.3,56,anc=['end','start'][r]))
+X+=[t('Enam peranan, satu pasukan',960,1000,52.35+13.44,68.3,64,M,600,'middle')]
+X+=[t('BATANG',1000,300,68.9,75.4,36,M,600,ls=6),t('Melentur,',1000,400,69.1,75.4,96),t('tetapi tidak patah',1000,490,70,75.4,72,w=600),t('Seperti nadi pesakit',1000,740,71.7,75.4,66,K,600),t('yang kita jaga setiap saat',1000,815,73.1,75.4,52,M,500)]
+X+=[t('Tradisi lama, dalam nafas digital',960,985,78.5,81.5,62,M,600,'middle')]
+X+=[t('Tidur yang tenang',400,880,82.75,87.6,70,anc='middle'),t('Sakit yang reda',960,880,84.1,87.6,70,K,anc='middle'),t('Jaga yang selamat',1520,880,85.5,87.6,70,M,anc='middle')]
 TL=['Zaman purba','Mitos Yunani','Abad ke-19','Hari ini']
 tl='<g id="tl"><line x1="360" x2="1560" y1="950" y2="950" stroke="#1d6a68" stroke-width="5"/><line id="tlp" x1="360" x2="360" y1="950" y2="950" stroke="#24f0c8" stroke-width="7"/>'+''.join(f'<circle class="td" cx="{360+400*i}" cy="950" r="14"/><text class="tt" x="{360+400*i}" y="1010">{n}</text>' for i,n in enumerate(TL))+'</g>'
 call='<g id="call" stroke="#86f5d3" stroke-width="4" fill="none"><path data-a="47.95" pathLength="1" d="M700 262H590"/><path data-a="49.1" pathLength="1" d="M1180 200L1220 178H1325"/><path data-a="50.45" pathLength="1" d="M1235 420H1325"/></g>'
+JP=['M790 485L740 385H590','M918 600H590','M818 700L760 815H590','M1035 418L1080 385H1330','M1190 606H1330','M1060 750L1110 815H1330']
+call=call[:-4]+''.join(f'<path class="jl" data-a="{52.35+a:.2f}" pathLength="1" d="{d}"/>' for d,a in zip(JP,[4.83,6.16,8.16,9.28,10.4,11.6]))+'</g>'
 from importlib import import_module
 mark=f'<g id="mark"><g id="batang">{inn("batang")}</g><path id="kilau" d="" />'+''.join(f'<g class="kp">{inn(f"kelopak{i}")}</g>' for i in range(3))+''.join(f'<g class="bj">{inn(f"biji{i}")}</g>' for i in range(6))+f'<g id="nama">{huruf}</g><g id="jab">{inn("jabatan")}</g></g>'
 html=f'''<!DOCTYPE html><meta charset="utf-8"><style>@font-face{{font-family:BS;font-weight:500;src:url(b500.woff2)}}@font-face{{font-family:BS;font-weight:600;src:url(b600.woff2)}}@font-face{{font-family:BS;font-weight:700;src:url(b700.woff2)}}
