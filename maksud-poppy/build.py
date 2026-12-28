@@ -39,9 +39,27 @@ for q,(n,a,r) in enumerate(JW):
     y=[385,600,815][q%3];p=n.split('<br>')
     for z,l in enumerate(p):X.append(t(l,[560,1360][r],y+18+(z-(len(p)-1)/2)*58,52.35+a,68.3,56,anc=['end','start'][r]))
 X+=[t('Enam peranan, satu pasukan',960,1000,52.35+13.44,68.3,64,M,600,'middle')]
-X+=[t('BATANG',1000,300,68.9,75.4,36,M,600,ls=6),t('Melentur,',1000,400,69.1,75.4,96),t('tetapi tidak patah',1000,490,70,75.4,72,w=600),t('Seperti nadi pesakit',1000,740,71.7,75.4,66,K,600),t('yang kita jaga setiap saat',1000,815,73.1,75.4,52,M,500)]
-X+=[t('Tradisi lama, dalam nafas digital',960,985,78.5,81.5,62,M,600,'middle')]
-X+=[t('Tidur yang tenang',400,880,82.75,87.6,70,anc='middle'),t('Sakit yang reda',960,880,84.1,87.6,70,K,anc='middle'),t('Jaga yang selamat',1520,880,85.5,87.6,70,M,anc='middle')]
+KS,KE=68.75,81.6
+X+=[t('Batang yang melengkung',1220,150,KS+.2,KE,76,anc='middle')]
+for x,a,n,u in[(820,4.72,'Tiub ventilator','Menyalurkan nafas'),(1230,6.16,'ETT','Tiub endotrakea'),(1620,8.0,'Laringoskop','Membuka laluan')]:
+    X+=[t(n,x,850,KS+a,KE,58,anc='middle'),t(u,x,905,KS+a+.2,KE,38,M,500,'middle')]
+X+=[t('Menjaga nafas pesakit, setiap saat',1220,1015,KS+9.65,KE,62,K,600,'middle')]
+VT='M60 -225C120 -60 70 -20 -20 25C-120 75 -110 150 -10 225'
+ven=f'''<path d="{VT}" stroke="#0a2a30" stroke-width="66" fill="none"/><path d="{VT}" stroke="#a9d8e6" stroke-width="54" fill="none"/><path d="{VT}" stroke="#4f93a8" stroke-width="60" stroke-dasharray="6 11" fill="none"/><path d="{VT}" stroke="#fff" stroke-opacity=".35" stroke-width="12" fill="none" transform="translate(-12 0)"/>
+<path class="alir" d="{VT}" stroke="#24f0c8" stroke-width="11" stroke-linecap="round" stroke-dasharray="2 46" fill="none"/>
+<g fill="#e9f3f5" stroke="#7fa9b5" stroke-width="4"><rect x="-38" y="-36" width="76" height="62" rx="9" transform="translate(52 -240) rotate(-14)"/><rect x="-38" y="-26" width="76" height="62" rx="9" transform="translate(2 236) rotate(-48)"/></g>'''
+ET='M95 -215C-20 -150 -75 -30 -60 70C-52 130 -30 175 5 215'
+ett=f'''<path d="M38 -172C120 -110 120 -20 112 20" stroke="#dff7ff" stroke-width="6" fill="none"/><path d="M112 14C138 24 140 74 114 92C90 76 88 26 112 14Z" fill="#7cc7ea" stroke="#dff7ff" stroke-width="4"/><rect x="104" y="90" width="20" height="38" rx="5" fill="#3f8fd0"/>
+<path d="{ET}" stroke="#e8f7fb" stroke-width="38" fill="none"/><path d="{ET}" stroke="#6fa9b8" stroke-width="26" fill="none"/><path d="{ET}" stroke="#b9e0ea" stroke-width="22" fill="none"/><path d="{ET}" stroke="#2f77c9" stroke-width="4" fill="none" transform="translate(-6 3)"/>
+<path class="alir" d="{ET}" stroke="#0c8f78" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 40" fill="none"/>
+<ellipse cx="-14" cy="192" rx="6" ry="11" transform="rotate(-32 -14 192)" fill="#0a3b48"/><g transform="translate(-47 118) rotate(-14)"><ellipse rx="47" ry="56" fill="#9fdcf2" fill-opacity=".5" stroke="#dff7ff" stroke-width="5"/><path d="M-26 -22C-32 0 -30 16 -22 30" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" stroke-opacity=".8"/></g>
+<g transform="translate(104 -220) rotate(62)"><rect x="-18" y="-24" width="36" height="48" rx="4" fill="#2f77c9"/><rect x="-24" y="-60" width="48" height="44" rx="5" fill="#4a97e0" stroke="#bfe0ff" stroke-width="3"/></g>'''
+lar='''<g><rect x="-122" y="-235" width="72" height="300" rx="16" fill="url(#lg)" stroke="#f3f8f9" stroke-width="3"/><g stroke="#6d7f86" stroke-width="5">'''+''.join(f'<path d="M-116 {y}H-56"/>' for y in range(-195,20,17))+'''</g><rect x="-128" y="-246" width="84" height="26" rx="9" fill="#dfe8ea"/><path d="M-128 60H-44L-30 112H-122Z" fill="#8b9ca3" stroke="#eef5f6" stroke-width="3"/><circle cx="-84" cy="84" r="10" fill="#4b5b61"/>
+<path d="M-118 108H-34C50 118 112 96 156 20C162 8 178 16 173 30C134 128 46 166 -44 160H-104Q-120 158 -118 140Z" fill="url(#lg)" stroke="#f3f8f9" stroke-width="3"/><path d="M-96 136C10 146 82 128 134 66" stroke="#6d7f86" stroke-width="5" fill="none"/>
+<circle class="lampu" cx="112" cy="70" r="62" fill="url(#lp)"/><circle cx="112" cy="70" r="10" fill="#fffbe0"/></g>'''
+alat=''.join(f'<g class="alat" data-x="{x}" data-a="{KS+a}">{g}</g>' for x,a,g in[(820,4.72,ven),(1230,6.16,ett),(1620,8.0,lar)])
+X+=[t('Tradisi lama, dalam nafas digital',960,985,84.9,87.9,62,M,600,'middle')]
+X+=[t('Tidur yang tenang',400,880,89.15,94,70,anc='middle'),t('Sakit yang reda',960,880,90.5,94,70,K,anc='middle'),t('Jaga yang selamat',1520,880,91.9,94,70,M,anc='middle')]
 TL=['Zaman purba','Mitos Yunani','Abad ke-19','Hari ini']
 tl='<g id="tl"><line x1="360" x2="1560" y1="950" y2="950" stroke="#1d6a68" stroke-width="5"/><line id="tlp" x1="360" x2="360" y1="950" y2="950" stroke="#24f0c8" stroke-width="7"/>'+''.join(f'<circle class="td" cx="{360+400*i}" cy="950" r="14"/><text class="tt" x="{360+400*i}" y="1010">{n}</text>' for i,n in enumerate(TL))+'</g>'
 call='<g id="call" stroke="#86f5d3" stroke-width="4" fill="none"><path data-a="47.95" pathLength="1" d="M700 262H590"/><path data-a="49.1" pathLength="1" d="M1180 200L1220 178H1325"/><path data-a="50.45" pathLength="1" d="M1235 420H1325"/></g>'
@@ -53,7 +71,7 @@ html=f'''<!DOCTYPE html><meta charset="utf-8"><style>@font-face{{font-family:BS;
 body{{margin:0;background:#000;overflow:hidden}}svg{{display:block}}.B,.kt,.tt{{font-family:BS}}.Z{{font-family:Z003}}.kt{{font-size:54px;font-weight:700;fill:#f4fbfa;text-anchor:middle}}.tt{{font-size:32px;font-weight:600;text-anchor:middle;fill:#cfe6e2}}</style>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="60" y1="100" x2="330" y2="257"><stop stop-color="#E8645A"/><stop offset="1" stop-color="#C23A34"/></linearGradient>
 <linearGradient id="pd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fcbb0"/><stop offset="1" stop-color="#437c68"/></linearGradient><radialGradient id="mg"><stop stop-color="#f4efdc" stop-opacity=".28"/><stop offset="1" stop-color="#f4efdc" stop-opacity="0"/></radialGradient>
-<radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop stop-color="#0a5054"/><stop offset=".45" stop-color="#052f34"/><stop offset=".85" stop-color="#011014"/><stop offset="1" stop-color="#00080b"/></radialGradient></defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9fb0b6"/><stop offset=".4" stop-color="#eef4f5"/><stop offset="1" stop-color="#8b9ca3"/></linearGradient><radialGradient id="lp"><stop stop-color="#fff6b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient><radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop stop-color="#0a5054"/><stop offset=".45" stop-color="#052f34"/><stop offset=".85" stop-color="#011014"/><stop offset="1" stop-color="#00080b"/></radialGradient></defs>
 <rect width="1920" height="1080" fill="#00080b"/><g id="bgw"><circle r="1" fill="url(#bg)"/></g><g id="stars">{stars}</g><path id="ecg" d="M-40 610H420L445 585L475 660L520 440L570 740L605 610H1000L1022 594L1045 610H1600L1622 580L1650 650L1688 500L1730 690L1760 610H1960" pathLength="1000" fill="none" stroke="#5ff5d3" stroke-width="5" stroke-linejoin="round"/>
-{pod}{bulan}{kelalang}<path id="anak" d="M480 545H575M548 518L577 545L548 572" stroke="#86f5d3" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>{kads}{mark}{call}{tl}{''.join(X)}<rect id="tutup" width="1920" height="1080" fill="#000"/></svg><script src="cues.js"></script><script src="r.js"></script>'''
+{pod}{bulan}{kelalang}<path id="anak" d="M480 545H575M548 518L577 545L548 572" stroke="#86f5d3" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>{kads}{mark}{alat}{call}{tl}{''.join(X)}<rect id="tutup" width="1920" height="1080" fill="#000"/></svg><script src="cues.js"></script><script src="r.js"></script>'''
 open('index.html','w').write(html)
